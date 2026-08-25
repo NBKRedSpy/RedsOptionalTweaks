@@ -5,6 +5,7 @@ using RedsOptionalTweaks.Utils;
 using RedsOptionalTweaks_Bootstrap;
 using System;
 using System.Collections.Generic;
+using sd = System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -13,9 +14,64 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using UnityEngine;
 using Logger = RedsOptionalTweaks.Utils.Logger;
+using System.Threading;
+using System.Data.SqlClient;
 
 namespace RedsOptionalTweaks
 {
+    public class LogFilter : ILogHandler
+    {
+        private System.Timers.Timer SummaryTimer { get; set; }
+        private long DiscardedBytes = 0;
+
+        private ILogHandler defaultLogHandler = Debug.unityLogger.logHandler;
+
+        public LogFilter()
+        {
+            SummaryTimer = new System.Timers.Timer()
+            { 
+                Interval = 60_000,
+                AutoReset = false,
+            };
+
+            SummaryTimer.Elapsed += SummaryTimer_Elapsed;
+            SummaryTimer.Enabled = true;
+            SummaryTimer.Start();
+        }
+
+        private void SummaryTimer_Elapsed(object sender, System.Timers.ElapsedEventArgs e)
+        {
+            if(DiscardedBytes > 0)
+            {
+                defaultLogHandler.LogFormat(LogType.Log, null, $"Log Filter Discarded {DiscardedBytes:N0} bytes of log output in the last minute.");
+                DiscardedBytes = 0;
+            }
+
+            SummaryTimer.Start();
+
+        }
+
+        public void LogException(Exception exception, UnityEngine.Object context)
+        {
+            Debug.LogException(exception, context);
+        }
+
+        public void LogFormat(LogType logType, UnityEngine.Object context, string format, params object[] args)
+        {
+
+            //sd.StackTrace stackTrace = new sd.StackTrace();
+
+            if (format.StartsWith("[UnlimitedCargoStacks")) {
+                //Valuetype, so threading doesn't matter.
+                DiscardedBytes += format.Length;
+                return;
+            }
+
+            //defaultLogHandler.LogFormat(LogType.Log, null, "Intercepted", Array.Empty<object>());
+            defaultLogHandler.LogFormat(LogType.Log, null, Environment.StackTrace, Array.Empty<object>());
+            defaultLogHandler.LogFormat(logType, context, format, args);
+        }
+    }
     public class Plugin : BootstrapMod
     {
         public const string ReloadCommandKey = "ReloadWeapon";
@@ -60,6 +116,12 @@ namespace RedsOptionalTweaks
             ApplyNonHarmonyPatches();
 
             new Harmony("NBKRedSpy_" + ConfigDirectories.ModAssemblyName).PatchAll();
+
+            Debug.unityLogger.logHandler = new LogFilter();
+            Debug.unityLogger.logEnabled = true;
+            Debug.unityLogger.filterLogType = LogType.Log;
+            
+
         }
 
         private static void ApplyNonHarmonyPatches()
