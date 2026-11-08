@@ -1,3 +1,7 @@
+# 1.13.1
+* Fix Portals not restoring the normal game speed.
+    * Thank you to Steam user ArcticHysteria for reporting this.
+
 # 1.13.0
 * Added Capsule Count
 * Added Class Out of Date highlight.
