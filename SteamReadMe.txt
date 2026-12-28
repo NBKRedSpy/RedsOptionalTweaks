@@ -41,14 +41,6 @@ This allows the user to choose only the changes they want.
 [tr]
 [td]QoL
 [/td]
-[td]Always Highlight Loot
-[/td]
-[td]Always highlights look when in a raid.  Similar to always holding the alt key.
-[/td]
-[/tr]
-[tr]
-[td]QoL
-[/td]
 [td]Faster Elevator
 [/td]
 [td]Speed up changing levels by increasing the animation speed.

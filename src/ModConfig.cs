@@ -51,13 +51,6 @@ namespace RedsOptionalTweaks
         public bool EnableShowMercenaryClassOutOfDate { get; set; } = false;
         #endregion
 
-        #region Always Highlight
-        /// <summary>
-        /// Enables always-on loot highlighting without holding Alt.
-        /// </summary>
-        public bool EnableAlwaysHighlight { get; set; } = false;
-        #endregion
-
         /// <summary>
         /// Changes the tooltip to show the durability differences.
         /// </summary>

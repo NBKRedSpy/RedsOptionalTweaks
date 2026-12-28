@@ -1,3 +1,6 @@
+# 1.14.0
+* Removed Always Highlight as it was incomplete.
+
 # 1.13.2
 * 1.1 Support
 

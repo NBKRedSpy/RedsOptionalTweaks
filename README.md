@@ -16,7 +16,6 @@ This allows the user to choose only the changes they want.
 | Type | Name | Description |
 | :--- | :--- | :--- |
 | Balance | Ship Speed Boost | Increase the speed of ship travel. |
-| QoL | Always Highlight Loot | Always highlights look when in a raid.  Similar to always holding the alt key.|
 | QoL | Faster Elevator | Speed up changing levels by increasing the animation speed.|
 | QoL | Hold Reload|Can hold the reload key to keep reloading when waiting and moving.  Useful for single load weapons|
 | QoL | Mouse Quick Toss Rebind | Change the key bind for what the game calls "Fast Toss". By default the game uses the Control key to move items between storage panes. |
@@ -40,10 +39,6 @@ Each modification works like its own mini-mod. Disable one, and it's as if it wa
 See the [Compatibility - Technical](#compatibility---technical) section for details.
 
 # Modifications
-
-## Always Highlight Loot
-The same as always holding the alt key when in a raid.
-This will be removed in a future version.  This is experimental and another mod is available on the Workshop.
 
 ## Show Capsule Amount
 Shows the number of available capsule drops on the Call Capsule button.

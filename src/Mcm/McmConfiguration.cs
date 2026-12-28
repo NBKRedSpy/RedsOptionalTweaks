@@ -49,12 +49,6 @@ namespace RedsOptionalTweaks.Mcm
                     header: "Show Durability Delta"),
 
 
-                #region Always Highlight
-                CreateConfigProperty(nameof(ModConfig.EnableAlwaysHighlight),
-                    "Enables always-on loot highlighting without holding Alt.",
-                    header: "Always Highlight Loot"),
-                #endregion
-
                 #region Mouse Quick Toss Rebind
 
                 CreateConfigProperty(nameof(ModConfig.EnableMouseQuickTossKey), "Enables rebinding the mouse transfer key.",
