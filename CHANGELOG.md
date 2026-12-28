@@ -1,3 +1,6 @@
+# 1.13.2
+* 1.1 Support
+
 # 1.13.1
 * Fix Portals not restoring the normal game speed.
     * Thank you to Steam user ArcticHysteria for reporting this.

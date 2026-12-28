@@ -55,9 +55,9 @@ namespace RedsOptionalTweaks.Patches.StackTotalInventoryCount
                     int threshold = Plugin.Config.StackTotalInventoryLowCountThreshold;
 
                     __instance._count.richText = true;
-                    __instance._count.SetText(threshold != 0 && count <= threshold ?
+                    __instance._count.text = threshold != 0 && count <= threshold ?
                         $"<color={Plugin.Config.StackTotalInventoryLowCountColor}>{count}</color>" :
-                        count.ToString());
+                        count.ToString();
 
                     //Localization.ActualizeFontAndSize(__instance._count, TextContext.SmallNumbers);
                 }

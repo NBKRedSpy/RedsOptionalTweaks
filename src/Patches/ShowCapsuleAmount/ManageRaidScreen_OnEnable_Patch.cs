@@ -11,8 +11,6 @@ namespace RedsOptionalTweaks.Patches.ShowCapsuleAmount
     public class ManageRaidScreen_OnEnable_Patch
     {
 
-        private static string CapsuleLocalizationKey = null;
-
         public static bool Prepare()
         {
             return Plugin.DisableManager.IsFeatureEnabled(
@@ -23,16 +21,16 @@ namespace RedsOptionalTweaks.Patches.ShowCapsuleAmount
         public static void Postfix(ManageRaidScreen __instance)
         {
 
+            if (!__instance.IsCapsuleAllowed()) return;
+
             AutonomousCapsuleDepartment department = __instance._magnumSpaceship.GetDepartment<AutonomousCapsuleDepartment>();
             if (department == null) return;
 
-            if (String.IsNullOrEmpty(CapsuleLocalizationKey))
-            {
-                CapsuleLocalizationKey = __instance._capsuleButton._captionTag;
-            }
+            int total = __instance._magnumSpaceship.AutonomousCapsuleChargesCount;
+            int available = total - department._chargesOnCooldown.Count;
 
-            __instance._capsuleButton.SetRawCaption($"{Localization.Get(CapsuleLocalizationKey)} " +
-                $"({__instance._magnumSpaceship.AutonomousCapsuleChargesCount - department._chargesOnCooldown.Count} / {__instance._magnumSpaceship.AutonomousCapsuleChargesCount})");
+            __instance._capsuleButton.CaptionLabel.SetSuffix($" ({available} / {total})");
+
         }
     }
 

@@ -1,15 +1,10 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
-		<TargetFramework>net48</TargetFramework>
+		<TargetFramework>netstandard2.1</TargetFramework>
 		<OutputType>Library</OutputType>
 		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-		<LangVersion>12</LangVersion>	
-	</PropertyGroup>
-	<PropertyGroup>
-		<!-- Set this value to your mod's Steam Workhop ID -->
+		<LangVersion>Latest</LangVersion>
 		<SteamId>3589610029</SteamId>
-	</PropertyGroup>
-	<PropertyGroup>
 		<GAME_NAME>Quasimorph</GAME_NAME>
 		<GAME_PATH Condition="!Exists('$(GAME_PATH)')">$([MSBuild]::GetRegistryValueFromView('HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Steam App $(GAME_STEAM_ID)', 'InstallLocation', null, RegistryView.Registry64, RegistryView.Registry32))</GAME_PATH>
 		<_SteamLibraryPath>$([MSBuild]::GetRegistryValueFromView('HKEY_CURRENT_USER\SOFTWARE\Valve\Steam', 'SteamPath', null, RegistryView.Registry32))</_SteamLibraryPath>
@@ -24,22 +19,31 @@
 		<AssemblyVersion>$(VersionPrefix)</AssemblyVersion>
 		<PackageFolder>$(ProjectDir)../package/</PackageFolder>
 
-		<MCM_PATH>$(WorkshopPath)\MCM.dll</MCM_PATH>
-		<MCM_PATH Condition="Exists('./lib-stripped/mcm-stripped.dll')">./lib-stripped/mcm-stripped.dll</MCM_PATH>
+		<!-- 
+		The game's assembly references System.IO.Compression 4.2.0.0, but actually had 4.0.0.0 in the directory.
+		netstandard2.1 has 4.1.3.0
+		-->
+		<NoWarn>MSB3277</NoWarn>
+
+		<MCM_PATH Condition="Exists('./lib-stripped/MCM-publicized.dll')">./lib-stripped/MCM-publicized.dll</MCM_PATH>
+		<Configurations>Debug;Release;Debug_RealCSharp-Assembly</Configurations>
 	</PropertyGroup>
 	<PropertyGroup>
 		<!-- Comment this first line out to use the actual version.-->
 		<Assembly-CSharpPath Condition="Exists('lib-stripped\Assembly-CSharp-publicized.dll')">lib-stripped/Assembly-CSharp-publicized.dll</Assembly-CSharpPath>
-		<Assembly-CSharpPath Condition="!Exists('lib-stripped\Assembly-CSharp-publicized.dll')">$(ManagedPath)Assembly-CSharp.dll</Assembly-CSharpPath>
+		<Assembly-CSharpPath Condition="'$(Assembly-CSharpPath)' == '' or '$(Configuration)' == 'Debug_RealCSharp-Assembly'">$(ManagedPath)Assembly-CSharp.dll</Assembly-CSharpPath>
 	</PropertyGroup>
-
+	<!-- Warn about Debug not matching Release -->
+	<Target Condition="'$(Configuration)' == 'Debug_RealCSharp-Assembly'" Name="RealDllWarning" BeforeTargets="PreBuildEvent">
+		<Message Importance="high" text="!!!!! Debug_RealCSharp-Assembly: Using the real dll at: '$(Assembly-CSharpPath)' instead of the stripped version.  This won't match the Release build which will use the stripped version.  Use the Debug instead to match." />
+	</Target>
 	<ItemGroup>
 		<Reference Include="MCM">
 			<HintPath>$(MCM_Path)</HintPath>
 			<Private>False</Private>
 		</Reference>
 		<Reference Include="Assembly-CSharp" publicize="true">
-			<HintPath>$(ManagedPath)Assembly-CSharp.dll</HintPath>
+			<HintPath>$(Assembly-CSharpPath)</HintPath>
 			<Private>False</Private>
 		</Reference>
 		<Reference Include="Unity.TextMeshPro">
@@ -72,11 +76,9 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.2" ExcludeAssets="runtime" />
-		<PackageReference Include="Lib.harmony" Version="2.3.3" ExcludeAssets="runtime" Private="false" />
-		<PackageReference Include="Microsoft.CSharp" Version="4.7.0" ExcludeAssets="runtime" />
-		<PackageReference Include="Newtonsoft.json" Version="13.0.3" ExcludeAssets="runtime" />
-		<PackageReference Include="System.Data.DataSetExtensions" Version="4.5.0" ExcludeAssets="runtime" />
+		<PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.3" ExcludeAssets="runtime" />
+		<PackageReference Include="Lib.harmony" Version="2.4.3" ExcludeAssets="runtime" Private="false" />
+		<PackageReference Include="Newtonsoft.json" Version="13.0.4" ExcludeAssets="runtime" />
 	</ItemGroup>
 
 	<ItemGroup>

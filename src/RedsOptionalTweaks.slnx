@@ -1,0 +1,9 @@
+<Solution>
+  <Configurations>
+    <BuildType Name="Debug" />
+    <BuildType Name="Debug_RealCSharp-Assembly" />
+    <BuildType Name="Release" />
+  </Configurations>
+  <Project Path="../../bootstrap/src/RedsOptionalTweaks_Bootstrap.csproj" />
+  <Project Path="RedsOptionalTweaks.csproj" />
+</Solution>

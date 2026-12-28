@@ -9,14 +9,19 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RedsOptionalTweaks_Bootstra
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug_RealCSharp-Assembly|Any CPU = Debug_RealCSharp-Assembly|Any CPU
 		Debug|Any CPU = Debug|Any CPU
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{BC7CA7B1-97E8-4DC3-BB79-1D5102E0C42D}.Debug_RealCSharp-Assembly|Any CPU.ActiveCfg = Debug_RealCSharp-Assembly|Any CPU
+		{BC7CA7B1-97E8-4DC3-BB79-1D5102E0C42D}.Debug_RealCSharp-Assembly|Any CPU.Build.0 = Debug_RealCSharp-Assembly|Any CPU
 		{BC7CA7B1-97E8-4DC3-BB79-1D5102E0C42D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{BC7CA7B1-97E8-4DC3-BB79-1D5102E0C42D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{BC7CA7B1-97E8-4DC3-BB79-1D5102E0C42D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{BC7CA7B1-97E8-4DC3-BB79-1D5102E0C42D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8FE89DBA-B3AB-ABA1-8CCC-A92054E30D29}.Debug_RealCSharp-Assembly|Any CPU.ActiveCfg = Debug_RealCSharp-Assembly|Any CPU
+		{8FE89DBA-B3AB-ABA1-8CCC-A92054E30D29}.Debug_RealCSharp-Assembly|Any CPU.Build.0 = Debug_RealCSharp-Assembly|Any CPU
 		{8FE89DBA-B3AB-ABA1-8CCC-A92054E30D29}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{8FE89DBA-B3AB-ABA1-8CCC-A92054E30D29}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{8FE89DBA-B3AB-ABA1-8CCC-A92054E30D29}.Release|Any CPU.ActiveCfg = Release|Any CPU
