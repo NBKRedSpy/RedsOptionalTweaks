@@ -1,10 +1,11 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net48</TargetFramework>
+    <TargetFramework>netstandard2.1</TargetFramework>
 	  <LangVersion>latest</LangVersion>
     <OutputType>Library</OutputType>
 	<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
 	  <SteamId>3589610029</SteamId>
+	  <Configurations>Debug;Release;Debug_RealCSharp-Assembly</Configurations>
   </PropertyGroup>
 	<PropertyGroup>
 		<GAME_NAME>Quasimorph</GAME_NAME>
@@ -17,6 +18,13 @@
 		<ManagedPath>$(GAME_PATH)\$(GAME_NAME)_Data\Managed\</ManagedPath>
 		<AssemblyVersion>$(VersionPrefix)</AssemblyVersion>
 		<PackageFolder>$(ProjectDir)../package/</PackageFolder>
+
+		<!-- 
+		The game's assembly references System.IO.Compression 4.2.0.0, but actually had 4.0.0.0 in the directory.
+		netstandard2.1 has 4.1.3.0
+		-->
+		<NoWarn>MSB3277</NoWarn>
+
 	</PropertyGroup>
 	<PropertyGroup>
 		<!-- Comment this first line out to use the actual version.-->
@@ -25,7 +33,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Newtonsoft.json" Version="13.0.3" ExcludeAssets="runtime" />
+		<PackageReference Include="Newtonsoft.json" Version="13.0.4" ExcludeAssets="runtime" />
 	</ItemGroup>
 	
 	<ItemGroup>
@@ -38,9 +46,6 @@
 			<HintPath>$(ManagedPath)UnityEngine.CoreModule.dll</HintPath>
 			<Private>False</Private>
 		</Reference>
-
-		<Reference Include="System.Data.DataSetExtensions" />
-		<Reference Include="Microsoft.CSharp" />
 	</ItemGroup>
 
 	<Target Name="SteamWorkshopDeploy" Condition="'$(SteamId)'!=''" AfterTargets="PostBuildEvent">
