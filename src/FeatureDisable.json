@@ -13,5 +13,6 @@
   "EnableShowCapsuleAmount": true,
   "EnableRepeatProductionOrder": true,
   "EnableShowStationInfo": true,
-  "EnableShowDurabilityDelta": true
+  "EnableShowDurabilityDelta": true,
+  "EnableOnlyEscOpensMenu": true
 }

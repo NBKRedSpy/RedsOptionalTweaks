@@ -65,6 +65,14 @@ This allows the user to choose only the changes they want.
 [tr]
 [td]QoL
 [/td]
+[td]Only ESC Key opens ESC menu
+[/td]
+[td]Only the ESC key will open the escape menu. Both Back bindings still close windows.
+[/td]
+[/tr]
+[tr]
+[td]QoL
+[/td]
 [td]QMeter Visual
 [/td]
 [td]When in a raid, changes the QMorphos state name to yellow when above 800. This matches the music intensity change in the game at this level.

@@ -58,6 +58,11 @@ namespace RedsOptionalTweaks
 
         public bool EnableShowExpMaxed { get; set; } = false;   
 
+        /// <summary>
+        /// Prevents the secondary Back binding from opening the escape menu.
+        /// </summary>
+        public bool EnableOnlyEscOpensMenu { get; set; } = false;
+
         #region Context Menu Split Stack Settings
 
         /// <summary>

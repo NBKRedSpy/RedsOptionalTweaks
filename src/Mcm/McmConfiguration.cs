@@ -48,6 +48,16 @@ namespace RedsOptionalTweaks.Mcm
                     "Changes the breakable items tooltip to include the missing durability and the missing max durability.",
                     header: "Show Durability Delta"),
 
+                CreateConfigProperty(nameof(ModConfig.EnableOnlyEscOpensMenu),
+                    """
+                    Only the ESC key will open the escape menu. Both Back bindings still close windows.
+                    Set the game's "back" secondary key binding to only close windows.  The game does not allow the primary bind of "ESC" to be changed.
+
+                    Prior to 1.1, the game had a binding for a back button that would close screens, but not open the   escape menu.  This allows another key to be mapped to close (ex: Mouse3) while still allowing ESC to open the menu.  
+                    """,
+                    
+                    header: "Only ESC Key opens ESC menu"),
+
 
                 #region Mouse Quick Toss Rebind
 

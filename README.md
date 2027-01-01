@@ -19,6 +19,7 @@ This allows the user to choose only the changes they want.
 | QoL | Faster Elevator | Speed up changing levels by increasing the animation speed.|
 | QoL | Hold Reload|Can hold the reload key to keep reloading when waiting and moving.  Useful for single load weapons|
 | QoL | Mouse Quick Toss Rebind | Change the key bind for what the game calls "Fast Toss". By default the game uses the Control key to move items between storage panes. |
+| QoL | Only ESC Key opens ESC menu | Only the ESC key will open the escape menu. Both Back bindings still close windows. |
 | QoL | QMeter Visual| When in a raid, changes the QMorphos state name to yellow when above 800. This matches the music intensity change in the game at this level.|
 | QoL | Recycle and Fridge Hotkey | Hold R when hovering over an item to quick move it to the recycler.  Hold F to move to the refrigerator.|
 | QoL | Repeat Production Order | Quickly repeat the previous order in the production queue by right clicking or holding shift and clicking. See the [Repeat Production Order](#repeat-production-order) section.|
@@ -39,6 +40,12 @@ Each modification works like its own mini-mod. Disable one, and it's as if it wa
 See the [Compatibility - Technical](#compatibility---technical) section for details.
 
 # Modifications
+
+## Only ESC Key opens ESC menu
+Only the ESC key will open the escape menu. Both Back bindings still close windows.
+Set the game's "back" secondary key binding to only close windows.  The game does not allow the primary bind of "ESC" to be changed.
+
+Prior to 1.1, the game had a binding for a back button that would close screens, but not open the   escape menu.  This allows another key to be mapped to close (ex: Mouse3) while still allowing ESC to open the menu.  
 
 ## Show Capsule Amount
 Shows the number of available capsule drops on the Call Capsule button.

@@ -1,3 +1,6 @@
+# 1.15.0
+* Added the Only Escape opens ESC menu functionality.
+
 # 1.14.0
 * Removed Always Highlight as it was incomplete.
 
