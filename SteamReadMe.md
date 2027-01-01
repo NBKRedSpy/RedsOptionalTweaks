@@ -4,8 +4,7 @@
 
 This is a collection of modifications.  Each change is individually enabled and by default all items are disabled.
 # Recent Additions
-* Call Capsule Button - Show Capsule usage count.
-* Quick Move to Fridge 
+* Only Esc opens Esc menu.  
 
 # Docs
 Due to Steam having a limit on a mod's description, the feature details and images can be found at https://github.com/NBKRedSpy/RedsOptionalTweaks/blob/main/README.md
@@ -54,9 +53,3 @@ See the https://github.com/NBKRedSpy/RedsOptionalTweaks/blob/main/CHANGELOG.md f
 
 # Search Tags
 Highlight loot, recycle hotkey, ctrl move, quick move, quick toss, queue, faster ship speed, shorter travel time, binding, ROMP.
-# Credits
-* Special thanks to Crynano for his excellent Mod Configuration Menu.
-* The TF2 RedSpy icon is from the reddit user [iwilding](https://www.reddit.com/user/iwilding/) from the post found [here](https://www.reddit.com/r/tf2/comments/2384j5/i_drew_a_red_spy/)
-* The Ship Speed Boost is based on Steam user [critic](https://steamcommunity.com/id/cybercritic)'s mod [Ship Speed Boost](https://steamcommunity.com/sharedfiles/filedetails/?id=3548633074).  The functionality is replicated with permission.
-* TF2 Font is from [fontriver](https://www.fontriver.com/font/tf2_build/)
-* Animated gif conversion via https://ezgif.com/video-to-gif
